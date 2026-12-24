@@ -1,6 +1,6 @@
 # Life of an Ornament
 
-A 3D browser game. You are a reindeer climbing a giant Christmas tree the way an ibex climbs a cliff, while a cat hunts you.
+A 3D browser game. You are a reindeer climbing a giant Christmas tree while a cat hunts you. Vibe-coded with Opus 5.6 for this jolly season. 
 
 **Play it:** https://xclerxen.github.io/life-of-an-ornament/
 
