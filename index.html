@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Life of an Ornament</title>
+<meta name="description" content="Climb a giant Christmas tree like an ibex. Mind the cat.">
+<meta property="og:title" content="Life of an Ornament">
+<meta property="og:description" content="Climb a giant Christmas tree like an ibex. Mind the cat.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<canvas id="c" aria-label="3D climbing game: a reindeer on a Christmas tree"></canvas>
+<header><div id="stat"><div id="height">0%</div><div id="sub">0:00, no falls</div></div>
+<button id="mode">Naughty</button><button id="far">Full tree</button><button id="view">Reindeer view</button><button id="mute" aria-expanded="false" aria-controls="mix">Sound on</button><button id="help">How to play</button><button id="again">Restart</button></header>
+<div id="low"><div id="hint" role="status">Loading the tree</div><div id="grip"><span>Grip</span><div><i id="bar"></i><i id="spend"></i></div></div></div>
+<div id="mix" role="group" aria-label="Sound" hidden><label for="mixm">Music</label><input id="mixm" type="range" min="0" max="100"><output id="outm"></output><label for="mixf">Effects</label><input id="mixf" type="range" min="0" max="100"><output id="outf"></output><button id="hush">Mute everything</button></div>
+<div id="flash"></div>
+<div id="danger"></div><div id="chase" aria-hidden="true" hidden><i id="you">You</i><i id="puss">Cat</i></div><div id="paw" role="timer" hidden><b></b></div>
+<div id="fps" hidden></div>
+<div id="done" class="panel" hidden><h1>Level 1 complete</h1><p id="lscore"></p><div><button id="on">Keep climbing</button> <button id="redo">Play it again</button></div></div>
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="ititle"><div id="card"><div id="pages" tabindex="-1"><h1 id="ititle">Life of an Ornament</h1>
+<p>Climb the Christmas tree and reach the star. Every move uses grip. If it runs out, you fall.</p>
+<h2>Controls</h2><dl id="keys"><dt><kbd>A</kbd><kbd>D</kbd></dt><dd>On the floor, walk around the tree</dd><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>On the tree, move the white ring to pick a branch. On Naughty the ring often starts on a bad one, so check it before you step</dd><dt><kbd>Space</kbd></dt><dd>Tap to step onto it. Hold to charge a leap, aim with A and D, let go to jump. A and D also steer him a little in the air. A gold ring shows where you will land, and a white ring shows the branch after it. Keep holding Space while you move and the next leap charges on the way. Inside a rung a leap only carries you about one branch up. At the top of a rung you get enough to clear the gap. S cancels.</dd><dt><kbd>Q</kbd><kbd>E</kbd></dt><dd>Hold to swing the camera left or right around the tree</dd><dt><kbd>R</kbd><kbd>F</kbd></dt><dd>Hold to move the camera up or down</dd><dt><kbd>Ctrl</kbd></dt><dd>Hold and move the touchpad to look around. Shift works too, and is safer with W.</dd><dt><kbd>Scroll</kbd></dt><dd>Zoom in and out</dd><dt><kbd>V</kbd><kbd>Z</kbd></dt><dd>V switches between reindeer view and 3rd person view. Z shows the whole tree.</dd></dl>
+<h2>What you will step on</h2><ul id="guide"><li><i style="--n:0" aria-hidden="true"></i><span><b>Snowy log</b>Safe. Rest here to refill your grip.</span></li><li><i style="--n:1" aria-hidden="true"></i><span><b>Log with lights</b>Leave before the lights go out, or get shocked.</span></li><li><i style="--n:2" aria-hidden="true"></i><span><b>Bright green twig</b>Holds for two seconds, less if you jump onto it.</span></li><li><i style="--n:3" aria-hidden="true"></i><span><b>Pale, bare wood</b>Rotten. It snaps and costs you grip.</span></li><li><i style="--n:4" aria-hidden="true"></i><span><b>Bauble</b>It swings. Leap with the swing to go further.</span></li><li><i style="--n:5" aria-hidden="true"></i><span><b>Red flower</b>Refills your grip once, then wilts.</span></li><li><i style="--n:6" aria-hidden="true"></i><span><b>Present</b>Springy. Leaps are longer and free.</span></li><li><i style="--n:7" aria-hidden="true"></i><span><b>Candy cane</b>Easy to catch in mid-air, but slippery.</span></li><li><i style="--n:8" aria-hidden="true"></i><span><b>Bell</b>Good for grip, but the noise brings a small child.</span></li></ul>
+<h2>Naughty or Nice</h2><p>On Naughty, some branches lie to you and the lights can shock you. Each trick always works the same way, so you can learn it. A log that shivers now and then is only pretending: you can land on it, but after 1.5 seconds it ducks into the tree and drops you. The top two rungs have none. Nice turns the tricks off.</p>
+<h2>Candy canes</h2><p>He cannot resist them. Land on a cane and he stops to lick it for 1.4 seconds, then gets a 2 second sugar rush: quick steps and endless grip. A licked cane is good again after 15 seconds.</p>
+<h2>The cat</h2><p>On Naughty, a cat climbs after you. Listen for its bell. If you end up below it, it turns round and hunts you down, so go sideways. Go back to the floor and it slinks off to its spot under the tree. When it gets close, a red circle appears on the tree round the branch you are on, and starts to fill. That is how far its swing reaches. One step is not enough: land right outside the circle and it loses you, looks around, and has to start again. Be anywhere inside when it fills, even in the air, and it swats you down a section.</p>
+<h2>Sound</h2><div id="audio"><label for="volm">Music</label><input id="volm" type="range" min="0" max="100"><label for="volf">Effects</label><input id="volf" type="range" min="0" max="100"></div>
+<div id="song"><button id="pick">Use my own song</button><button id="unpick" hidden>Back to Sugar Plum Fairy</button><span id="songname" role="status">Playing: Dance of the Sugar Plum Fairy</span><input id="file" type="file" accept="audio/*" hidden></div>
+<p>Pick a music file from your computer. It stays in this browser and is not uploaded.</p>
+<h2>Credits</h2><p>Music: "Dance of the Sugar Plum Fairy" by Tchaikovsky, recorded by Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>). Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a>. Volume raised and end trimmed for this game.</p></div>
+<div id="go"><button id="play">Start climbing</button><button id="imode" class="plain">Naughty</button><button id="isound" class="plain">Sound on</button></div></div></div>
+<div id="win" class="panel" hidden><h1>You reached the star</h1><p id="score"></p><button id="replay">Climb again</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<!-- 3D models made in Blender -->
+<script src="models/reindeer.js"></script>
+<script src="models/hand.js"></script>
+<script src="models/cat.js"></script>
+<script src="models/parts.js"></script>
+<script src="models/room.js"></script>
+<script src="models/fireplace.js"></script>
+
+<!-- The game. These run in order, top to bottom, and share the same names -->
+<script src="js/config.js"></script>
+<script src="js/objects/Hold.js"></script>
+<script src="js/objects/layout.js"></script>
+<script src="js/objects/Player.js"></script>
+<script src="js/state.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/physics/movement.js"></script>
+<script src="js/physics/collision.js"></script>
+<script src="js/objects/Child.js"></script>
+<script src="js/objects/Cat.js"></script>
+<script src="js/game.js"></script>
+<script src="js/rendering/scene.js"></script>
+<script src="js/rendering/room.js"></script>
+<script src="js/rendering/tree.js"></script>
+<script src="js/rendering/reindeer.js"></script>
+<script src="js/rendering/markers.js"></script>
+<script src="js/rendering/catModel.js"></script>
+<script src="js/rendering/decorations.js"></script>
+<script src="js/rendering/effects.js"></script>
+<script src="js/rendering/camera.js"></script>
+<script src="js/rendering/draw.js"></script>
+<script src="js/ui/hud.js"></script>
+<script src="js/ui/input.js"></script>
+<script src="js/ui/menus.js"></script>
+<script src="js/main.js"></script></body></html>
